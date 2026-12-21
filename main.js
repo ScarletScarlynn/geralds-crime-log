@@ -1,8 +1,17 @@
 const canvas = document.getElementById('geraldCanvas');
 const ctx = canvas.getContext('2d');
 
-function drawGerald() {
+let wobbleActive = false;
+let wobbleStart = null;
+let wobbleFrame = null;
+const WOBBLE_DURATION = 600;
+
+function drawGerald(offsetX = 0, wobbleRot = 0) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.translate(200 + offsetX, 220);
+  ctx.rotate(wobbleRot);
+  ctx.translate(-200, -220);
 
   // body
   ctx.fillStyle = '#d97745';
@@ -98,9 +107,77 @@ function drawGerald() {
   ctx.beginPath();
   ctx.ellipse(155, 210, 12, 15, -0.3, 0, Math.PI * 2);
   ctx.fill();
+
+  ctx.restore();
 }
 
-drawGerald();
+function startWobble() {
+  if (wobbleFrame !== null) cancelAnimationFrame(wobbleFrame);
+  wobbleActive = true;
+  wobbleStart = performance.now();
+  wobbleFrame = requestAnimationFrame(animateWobble);
+}
+
+function animateWobble(now) {
+  if (!wobbleActive) {
+    wobbleFrame = null;
+    return;
+  }
+  const elapsed = now - wobbleStart;
+  const progress = elapsed / WOBBLE_DURATION;
+  if (progress < 1) {
+    const dampen = 1 - progress;
+    const offsetX = Math.sin(progress * Math.PI * 4) * 10 * dampen;
+    const wobbleRot = Math.sin(progress * Math.PI * 6) * 0.08 * dampen;
+    drawGerald(offsetX, wobbleRot);
+    wobbleFrame = requestAnimationFrame(animateWobble);
+  } else {
+    wobbleActive = false;
+    wobbleFrame = null;
+    drawGerald(0, 0);
+  }
+}
+
+let audioCtx = null;
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+function playBlip(severity) {
+  const actx = getAudioContext();
+  if (actx.state === 'suspended') actx.resume();
+  const osc = actx.createOscillator();
+  const gain = actx.createGain();
+  osc.type = 'square';
+  let freq = 520;
+  let dur = 0.1;
+  let vol = 0.1;
+  if (severity === 'high') {
+    freq = 220;
+    dur = 0.25;
+    vol = 0.2;
+  } else if (severity === 'medium') {
+    freq = 330;
+    dur = 0.18;
+    vol = 0.15;
+  }
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, actx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  osc.connect(gain).connect(actx.destination);
+  osc.start();
+  osc.stop(actx.currentTime + dur);
+}
+
+function computeSeverity(text) {
+  const trimmed = text.trim();
+  if (trimmed.length > 40) return 'high';
+  if (trimmed.length > 15) return 'medium';
+  return 'low';
+}
 
 let crimes = [];
 let nextCaseNumber = 1;
@@ -156,7 +233,14 @@ function updateJar(count) {
 document.getElementById('crimeForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const title = crimeInput.value.trim();
-  if (!title) return;
+  if (!title) {
+    crimeInput.focus();
+    return;
+  }
+
+  const severity = computeSeverity(title);
+  playBlip(severity);
+  startWobble();
 
   const crime = {
     title,
@@ -170,4 +254,12 @@ document.getElementById('crimeForm').addEventListener('submit', (e) => {
   updateJar(crimes.length);
   emptyState.hidden = true;
   crimeInput.value = '';
+  crimeInput.focus();
 });
+
+canvas.addEventListener('pointerdown', () => {
+  document.getElementById('crimeInput').focus();
+  startWobble();
+});
+
+drawGerald(0, 0);
