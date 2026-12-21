@@ -102,7 +102,72 @@ function drawGerald() {
 
 drawGerald();
 
+let crimes = [];
+let nextCaseNumber = 1;
+
+const crimeList = document.getElementById('crimeList');
+const jarCountEl = document.getElementById('jarCount');
+const crimeInput = document.getElementById('crimeInput');
+const emptyState = document.getElementById('emptyState');
+
+function getBadge(title) {
+  const lower = title.toLowerCase();
+  if (lower.includes('mug') || lower.includes('coffee') || lower.includes('drink')) return 'Mug Shot';
+  if (lower.includes('sofa') || lower.includes('couch')) return 'Couch Criminal';
+  if (lower.includes('plant') || lower.includes('leaf')) return 'Plant Perp';
+  if (lower.includes('blanket')) return 'Blanket Bandit';
+  if (lower.includes('snack') || lower.includes('food') || lower.includes('pizza')) return 'Snack Thief';
+  if (lower.includes('water') || lower.includes('sink') || lower.includes('shower')) return 'Wet Bandit';
+  return 'Suspicious';
+}
+
+function createCrimeCard(crime) {
+  const li = document.createElement('li');
+  li.className = 'crime-card bob-in';
+
+  const head = document.createElement('header');
+  head.className = 'crime-card-head';
+
+  const caseNumber = document.createElement('span');
+  caseNumber.className = 'case-number';
+  caseNumber.textContent = `Case #${String(crime.caseNumber).padStart(3, '0')}`;
+
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = crime.badge;
+
+  const timestamp = document.createElement('time');
+  timestamp.className = 'timestamp';
+  timestamp.textContent = crime.timestamp;
+
+  head.append(caseNumber, badge, timestamp);
+
+  const p = document.createElement('p');
+  p.textContent = crime.title;
+
+  li.append(head, p);
+  return li;
+}
+
+function updateJar(count) {
+  jarCountEl.textContent = count;
+}
+
 document.getElementById('crimeForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  // crime logging will be wired next
+  const title = crimeInput.value.trim();
+  if (!title) return;
+
+  const crime = {
+    title,
+    badge: getBadge(title),
+    caseNumber: nextCaseNumber++,
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  };
+
+  crimes.unshift(crime);
+  crimeList.prepend(createCrimeCard(crime));
+  updateJar(crimes.length);
+  emptyState.hidden = true;
+  crimeInput.value = '';
 });
