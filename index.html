@@ -18,18 +18,9 @@
     </form>
     <section class='case-log'>
       <h2>Case Log</h2>
-      <div class='jar-counter' aria-live='polite'>Joint Jar: <span id='jarCount'>0</span> 🫙</div>
-      <ul id='crimeList' class='crime-list'>
-        <li class='crime-card' id='placeholderCard' hidden>
-          <header class='crime-card-head'>
-            <span class='case-number'>Case #001</span>
-            <span class='badge'>Suspicious</span>
-            <time class='timestamp'>just now</time>
-          </header>
-          <p>Knocked the mug off the desk while maintaining eye contact.</p>
-        </li>
-      </ul>
-      <p id='emptyState' class='empty-state'>No crimes logged yet. Gerald is disappointingly innocent.</p>
+      <div class='jar-counter'>Joint jar: <span id='jarCount'>0</span> crimes</div>
+      <p id='emptyState'>No crimes logged yet. Gerald is being suspiciously good.</p>
+      <ul id='crimeList' class='crime-list'><li class='crime-card' hidden></li></ul>
     </section>
   </main>
   <script type='module' src='main.js'></script>
