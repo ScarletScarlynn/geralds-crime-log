@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Gerald's Crime Log</title>
+  <link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+  <main class='app'>
+    <h1>Gerald's Crime Log</h1>
+    <section class='gerald-stage'>
+      <canvas id='geraldCanvas' width='400' height='300' aria-label='Gerald holding a case file'></canvas>
+    </section>
+    <form id='crimeForm' class='crime-form'>
+      <input type='text' id='crimeInput' placeholder='What did Gerald do now?' autocomplete='off' />
+      <button type='submit'>Log Crime</button>
+    </form>
+    <section class='case-log'>
+      <h2>Case Log</h2>
+      <article class='crime-card'>
+        <header class='crime-card-head'>
+          <span class='case-number'>Case #001</span>
+          <span class='badge'>Suspicious</span>
+          <time class='timestamp'>just now</time>
+        </header>
+        <p>Knocked the mug off the desk while maintaining eye contact.</p>
+      </article>
+    </section>
+  </main>
+  <script type='module' src='main.js'></script>
+</body>
+</html>
