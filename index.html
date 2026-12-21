@@ -17,9 +17,12 @@
       <button type='submit'>Log Crime</button>
     </form>
     <section class='case-log'>
-      <h2>Case Log</h2>
+      <div class='case-log-header'>
+        <h2>Case Log</h2>
+        <button type='button' id='resetLogBtn' class='reset-btn'>Reset Crimes</button>
+      </div>
       <div class='jar-counter'>Joint jar: <span id='jarCount'>0</span> crimes</div>
-      <p id='emptyState'>No crimes logged yet. Gerald is being suspiciously good.</p>
+      <div id='emptyState' class='empty-state' hidden>No crimes logged yet. Gerald is suspiciously well-behaved.</div>
       <ul id='crimeList' class='crime-list'><li class='crime-card' hidden></li></ul>
     </section>
   </main>

@@ -7,7 +7,7 @@ let wobbleFrame = null;
 const WOBBLE_DURATION = 600;
 
 function drawGerald(offsetX = 0, wobbleRot = 0) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, 400, 300);
   ctx.save();
   ctx.translate(200 + offsetX, 220);
   ctx.rotate(wobbleRot);
@@ -111,6 +111,18 @@ function drawGerald(offsetX = 0, wobbleRot = 0) {
   ctx.restore();
 }
 
+function fitCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = 400 * dpr;
+  canvas.height = 300 * dpr;
+  canvas.style.width = '100%';
+  canvas.style.height = 'auto';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawGerald(0, 0);
+}
+
+window.addEventListener('resize', fitCanvas);
+
 function startWobble() {
   if (wobbleFrame !== null) cancelAnimationFrame(wobbleFrame);
   wobbleActive = true;
@@ -186,6 +198,7 @@ const crimeList = document.getElementById('crimeList');
 const jarCountEl = document.getElementById('jarCount');
 const crimeInput = document.getElementById('crimeInput');
 const emptyState = document.getElementById('emptyState');
+const resetBtn = document.getElementById('resetLogBtn');
 
 function getBadge(title) {
   const lower = title.toLowerCase();
@@ -262,4 +275,15 @@ canvas.addEventListener('pointerdown', () => {
   startWobble();
 });
 
-drawGerald(0, 0);
+resetBtn.addEventListener('click', () => {
+  crimes = [];
+  nextCaseNumber = 1;
+  crimeList.innerHTML = '<li class="crime-card" hidden></li>';
+  updateJar(0);
+  emptyState.hidden = false;
+  crimeInput.value = '';
+  crimeInput.focus();
+});
+
+fitCanvas();
+emptyState.hidden = crimes.length > 0;
