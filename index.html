@@ -21,17 +21,9 @@
         <h2>Case Log</h2>
         <button type='button' id='resetLogBtn' class='reset-btn'>Reset Crimes</button>
       </div>
-      <div id='caseList' class='case-list'>
-        <article class='crime-card'>
-          <header class='crime-card-head'>
-            <span class='case-number'>Case #001</span>
-            <span class='badge'>Suspicious</span>
-            <time class='timestamp'>just now</time>
-          </header>
-          <p>Knocked the mug off the desk while maintaining eye contact.</p>
-        </article>
-      </div>
+      <div class='jar-counter'>Joint jar: <span id='jarCount'>0</span> crimes</div>
       <div id='emptyState' class='empty-state' hidden>No crimes logged yet. Gerald is suspiciously well-behaved.</div>
+      <ul id='crimeList' class='crime-list'><li class='crime-card' hidden></li></ul>
     </section>
   </main>
   <script type='module' src='main.js'></script>

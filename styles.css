@@ -12,14 +12,20 @@ button:hover { background: #c96045; }
 .case-log h2 { font-size: 1.5rem; margin-bottom: 0; }
 .reset-btn { padding: 0.5rem 1rem; font-size: 0.9rem; background: #8a8f98; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
 .reset-btn:hover { background: #6e737a; }
-.case-list { display: flex; flex-direction: column; gap: 1rem; }
-.empty-state { text-align: center; padding: 2rem; border: 2px dashed #444; border-radius: 10px; color: #666; background: #fff; }
+.jar-counter { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem; padding: 0.5rem 0.75rem; background: #e9c46a; border: 2px solid #444; border-radius: 999px; font-weight: bold; box-shadow: 2px 2px 0 #444; }
+.crime-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; padding: 0; }
 .crime-card { background: #fff; border: 2px solid #444; border-radius: 10px; padding: 1rem; box-shadow: 4px 4px 0 #444; }
 .crime-card-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 .case-number { font-weight: bold; }
 .badge { background: #f2cc8f; color: #2c2c2c; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
 .timestamp { font-size: 0.85rem; color: #666; margin-left: auto; }
 .crime-card p { line-height: 1.4; }
+.empty-state { text-align: center; padding: 2rem; border: 2px dashed #444; border-radius: 10px; color: #666; background: #fff; margin-bottom: 1rem; }
+@keyframes bob-in {
+  0% { transform: translateY(-10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.bob-in { animation: bob-in 0.35s ease-out; }
 @media (max-width: 500px) {
   h1 { font-size: 1.5rem; }
   .crime-form { flex-direction: column; }
