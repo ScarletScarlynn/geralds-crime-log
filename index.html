@@ -17,15 +17,21 @@
       <button type='submit'>Log Crime</button>
     </form>
     <section class='case-log'>
-      <h2>Case Log</h2>
-      <article class='crime-card'>
-        <header class='crime-card-head'>
-          <span class='case-number'>Case #001</span>
-          <span class='badge'>Suspicious</span>
-          <time class='timestamp'>just now</time>
-        </header>
-        <p>Knocked the mug off the desk while maintaining eye contact.</p>
-      </article>
+      <div class='case-log-header'>
+        <h2>Case Log</h2>
+        <button type='button' id='resetLogBtn' class='reset-btn'>Reset Crimes</button>
+      </div>
+      <div id='caseList' class='case-list'>
+        <article class='crime-card'>
+          <header class='crime-card-head'>
+            <span class='case-number'>Case #001</span>
+            <span class='badge'>Suspicious</span>
+            <time class='timestamp'>just now</time>
+          </header>
+          <p>Knocked the mug off the desk while maintaining eye contact.</p>
+        </article>
+      </div>
+      <div id='emptyState' class='empty-state' hidden>No crimes logged yet. Gerald is suspiciously well-behaved.</div>
     </section>
   </main>
   <script type='module' src='main.js'></script>

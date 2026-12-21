@@ -106,3 +106,12 @@ document.getElementById('crimeForm').addEventListener('submit', (e) => {
   e.preventDefault();
   // crime logging will be wired next
 });
+
+const resetBtn = document.getElementById('resetLogBtn');
+const caseList = document.getElementById('caseList');
+const emptyState = document.getElementById('emptyState');
+
+resetBtn.addEventListener('click', () => {
+  caseList.innerHTML = '';
+  emptyState.hidden = false;
+});
